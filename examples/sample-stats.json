@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-12-02T12:00:00+00:00",
+  "year": 2026,
+  "timezone": "America/Sao_Paulo",
+  "sources": {
+    "code": 212,
+    "export": 0
+  },
+  "period": {
+    "first": "2026-01-04",
+    "last": "2026-12-01"
+  },
+  "totals": {
+    "conversations": 212,
+    "user_messages": 475,
+    "assistant_messages": 5231,
+    "messages": 5706,
+    "active_days": 148,
+    "words_written": 38211
+  },
+  "hours": [
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    6,
+    14,
+    30,
+    42,
+    38,
+    20,
+    26,
+    40,
+    44,
+    39,
+    31,
+    22,
+    18,
+    25,
+    33,
+    29,
+    12
+  ],
+  "weekdays": [
+    120,
+    98,
+    101,
+    87,
+    70,
+    40,
+    18
+  ],
+  "months": [
+    22,
+    30,
+    41,
+    48,
+    39,
+    51,
+    60,
+    72,
+    55,
+    47,
+    40,
+    9
+  ],
+  "favorite_hour": 15,
+  "persona_hint": "daytime",
+  "peak_month": {
+    "month": "aug",
+    "index": 7,
+    "user_messages": 72
+  },
+  "peak_weekday": {
+    "day": "mon",
+    "index": 0,
+    "user_messages": 120
+  },
+  "busiest_day": {
+    "date": "2026-08-14",
+    "user_messages": 41
+  },
+  "streak": {
+    "days": 19,
+    "start": "2026-07-21",
+    "end": "2026-08-08"
+  },
+  "longest_conversation": {
+    "user_messages": 87,
+    "messages": 612,
+    "date": "2026-08-14",
+    "title_private": "Sample: migrate auth to sessions"
+  },
+  "language": {
+    "top": "pt",
+    "share": {
+      "pt": 0.71,
+      "en": 0.27
+    }
+  },
+  "code_languages": [
+    {
+      "name": "typescript",
+      "count": 180
+    },
+    {
+      "name": "shell",
+      "count": 95
+    }
+  ],
+  "title_keywords_private": [],
+  "notes": [],
+  "code": {
+    "sessions": 198,
+    "subagent_sessions": 14,
+    "tokens": {
+      "input": 91000,
+      "output": 2400000,
+      "cache_read": 410000000,
+      "cache_write": 21000000,
+      "total": 433491000
+    },
+    "models": [
+      {
+        "name": "claude-opus-5-5",
+        "count": 4800
+      }
+    ],
+    "tools": [
+      {
+        "name": "Bash",
+        "count": 3120
+      },
+      {
+        "name": "Edit",
+        "count": 2210
+      },
+      {
+        "name": "Read",
+        "count": 1980
+      },
+      {
+        "name": "Write",
+        "count": 640
+      },
+      {
+        "name": "mcp__claude-in-chrome__computer",
+        "count": 120
+      }
+    ],
+    "tool_calls": 8070,
+    "projects_private": [
+      {
+        "name": "sample-app",
+        "count": 80
+      }
+    ],
+    "project_count": 11,
+    "branch_count": 37,
+    "edited_languages": [
+      {
+        "name": "typescript",
+        "count": 1420
+      },
+      {
+        "name": "python",
+        "count": 310
+      },
+      {
+        "name": "css",
+        "count": 150
+      },
+      {
+        "name": "markdown",
+        "count": 120
+      },
+      {
+        "name": "sql",
+        "count": 44
+      }
+    ],
+    "files_edited": 2044
+  }
+}
