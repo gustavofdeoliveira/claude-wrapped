@@ -1,4 +1,4 @@
-"""Shared data model and helpers for claude-wrapped (standard library only)."""
+"""Shared data model and helpers for wrapped-ai (standard library only)."""
 from __future__ import annotations
 
 import re

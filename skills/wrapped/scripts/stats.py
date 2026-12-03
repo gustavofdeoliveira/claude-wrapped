@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""claude-wrapped: compute aggregate stats from Claude Code history and/or a claude.ai export.
+"""wrapped-ai: compute aggregate stats from Claude Code history and/or a claude.ai export.
 
 Usage:
   python3 stats.py --source code                 # ~/.claude/projects
