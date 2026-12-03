@@ -42,6 +42,14 @@ EXT_LANG = {
     ".json": "json", ".yaml": "yaml", ".yml": "yaml", ".toml": "toml", ".dart": "dart", ".ex": "elixir",
     ".exs": "elixir", ".lua": "lua", ".r": "r", ".scala": "scala", ".ipynb": "python",
 }
+# Only well-known language names reach the page; anything else in a code fence is dropped.
+KNOWN_CODE_LANGS = set(LANG_ALIASES.values()) | set(EXT_LANG.values()) | {
+    "c", "java", "swift", "php", "html", "css", "sql", "json", "xml", "graphql", "r", "matlab", "perl",
+    "haskell", "clojure", "elixir", "erlang", "ocaml", "fsharp", "julia", "zig", "nim", "solidity", "terraform",
+    "hcl", "nginx", "makefile", "cmake", "latex", "tex", "vim", "groovy", "objectivec", "assembly", "asm",
+}
+TITLE_MAX = 120
+CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]+")
 TITLE_STOP = set().union(*(set(w.split()) for w in STOPWORDS.values())) | {
     "help", "ajuda", "como", "how", "new", "chat", "conversation", "conversa", "untitled", "sem", "título",
     "using", "usando", "with", "com", "claude", "create", "criar", "make", "fazer",
@@ -72,7 +80,21 @@ def norm_lang(lang: str) -> str | None:
     lang = lang.lower().strip()
     if lang in IGNORE_FENCES:
         return None
-    return LANG_ALIASES.get(lang, lang)
+    lang = LANG_ALIASES.get(lang, lang)
+    return lang if lang in KNOWN_CODE_LANGS else None
+
+
+def public_tool_name(name: str) -> str:
+    """mcp__<server>__<tool> -> mcp__<tool>: the server name can identify private services."""
+    if name.startswith("mcp__"):
+        parts = name.split("__", 2)
+        return "mcp__" + (parts[2] if len(parts) == 3 else "tool")
+    return name
+
+
+def clean_title(title: str) -> str:
+    title = CONTROL_RE.sub(" ", title).strip()
+    return title if len(title) <= TITLE_MAX else title[: TITLE_MAX - 1] + "…"
 
 
 def persona_hint(hour: int) -> str:
@@ -170,14 +192,14 @@ def compute(convs: list[Conversation], tz: tzinfo, year: int | None) -> dict:
     dev = bool(by_source.get("code")) or (asst_msgs > 0 and code_blocks / asst_msgs >= 0.25 and code_blocks >= 30)
     weekend = weekdays[5] + weekdays[6]
     ranked = sorted(convs, key=lambda c: -sum(1 for m in c.messages if m.role == "user"))
-    titles = [{"title": c.title, "prompts": sum(1 for m in c.messages if m.role == "user")}
+    titles = [{"title": clean_title(c.title), "prompts": sum(1 for m in c.messages if m.role == "user")}
               for c in ranked if c.title][:400]
     first = min(convs, key=lambda c: c.messages[0].ts)
 
     out: dict = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "year": year,
-        "timezone": str(tz),
+        "timezone_private": str(tz),
         "sources": dict(by_source),
         "period": {"first": min(all_ts).date().isoformat(), "last": max(all_ts).date().isoformat()},
         "totals": {
@@ -231,7 +253,8 @@ def compute(convs: list[Conversation], tz: tzinfo, year: int | None) -> dict:
         subagents = 0
         for c in code_convs:
             ex = c.extra
-            tools.update(ex.get("tools", {}))
+            for name, n in ex.get("tools", {}).items():
+                tools[public_tool_name(name)] += n
             models.update(ex.get("models", {}))
             tokens.update(ex.get("tokens", {}))
             branches |= ex.get("branches", set())

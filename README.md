@@ -83,27 +83,27 @@ in your language.
 ### Run the scripts yourself
 
 ```bash
-cd skills/wrapped
-python3 scripts/stats.py --source export --zip ~/Downloads/data.zip --tz=America/Sao_Paulo -o stats.json
-python3 scripts/stats.py --source code -o stats.json     # Claude Code history
-python3 scripts/render.py --stats stats.json --copy examples/copy.example.json -o wrapped.html
-open wrapped.html
+mkdir -p out   # outputs hold your history: keep them out of skills/wrapped (out/ is gitignored)
+python3 skills/wrapped/scripts/stats.py --source export --zip ~/Downloads/data.zip --tz=America/Sao_Paulo -o out/stats.json
+python3 skills/wrapped/scripts/stats.py --source code -o out/stats.json     # Claude Code history
+python3 skills/wrapped/scripts/render.py --stats out/stats.json --copy skills/wrapped/examples/copy.example.json -o out/wrapped.html
+open out/wrapped.html
 ```
 
 Preview the template with sample data:
 
 ```bash
 python3 skills/wrapped/scripts/render.py --stats examples/sample-stats.general.json \
-  --copy skills/wrapped/examples/copy.example.json -o wrapped.html
+  --copy skills/wrapped/examples/copy.example.json -o out/wrapped.html
 python3 skills/wrapped/scripts/render.py --stats examples/sample-stats.dev.json \
-  --copy skills/wrapped/examples/copy.example.dev.json -o wrapped-dev.html
+  --copy skills/wrapped/examples/copy.example.dev.json -o out/wrapped-dev.html
 ```
 
 ## Development
 
 ```bash
 python3 -m unittest discover tests     # parser + stats tests (synthetic data)
-./scripts/build-skill-zip.sh           # dist/wrapped-skill.zip for claude.ai
+./scripts/build-skill-zip.sh           # dist/wrapped-skill.zip for claude.ai (git-tracked files only)
 ```
 
 Both history formats are undocumented and may change. The parsers skip anything they

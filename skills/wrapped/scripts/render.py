@@ -13,11 +13,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+from html import escape
 from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "template.html"
 MARKER = "/*__WRAP__*/null"
+# BCP 47-ish: "pt", "pt-BR", "zh-Hant-TW". Anything else falls back to "en".
+LANG_RE = re.compile(r"[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}")
 
 
 def strip_private(obj):
@@ -26,6 +30,14 @@ def strip_private(obj):
     if isinstance(obj, list):
         return [strip_private(v) for v in obj]
     return obj
+
+
+def safe_lang(value) -> str:
+    if isinstance(value, str) and LANG_RE.fullmatch(value.strip()):
+        return value.strip()
+    if value:
+        print(f"warning: ignoring invalid lang {str(value)[:40]!r}, using 'en'", file=sys.stderr)
+    return "en"
 
 
 def main(argv=None) -> int:
@@ -41,7 +53,16 @@ def main(argv=None) -> int:
     if stats.get("empty"):
         print("stats.json has no activity; nothing to render.", file=sys.stderr)
         return 2
-    copy = json.loads(Path(args.copy).read_text(encoding="utf-8")) if Path(args.copy).exists() else {}
+    if Path(args.copy).exists():
+        copy = json.loads(Path(args.copy).read_text(encoding="utf-8"))
+    else:
+        print(f"warning: {args.copy} not found, using default English text", file=sys.stderr)
+        copy = {}
+    if not isinstance(copy, dict):
+        print("copy.json must be a JSON object", file=sys.stderr)
+        return 1
+    copy = strip_private(copy)
+    copy["lang"] = safe_lang(copy.get("lang"))
 
     wrap = {"stats": strip_private(stats), "copy": copy}
     if args.show_longest_title:
@@ -60,10 +81,8 @@ def main(argv=None) -> int:
         print(f"template marker {MARKER!r} missing", file=sys.stderr)
         return 1
     html = html.replace(MARKER, payload, 1)
-    if copy.get("lang"):
-        html = html.replace('<html lang="en">', f'<html lang="{copy["lang"]}">', 1)
-    if copy.get("page_title"):
-        from html import escape
+    html = html.replace('<html lang="en">', f'<html lang="{escape(copy["lang"])}">', 1)
+    if isinstance(copy.get("page_title"), str) and copy["page_title"]:
         html = html.replace("<title>My Claude Wrapped</title>", f"<title>{escape(copy['page_title'])}</title>", 1)
     Path(args.output).write_text(html, encoding="utf-8")
     print(f"wrote {args.output} ({len(html) // 1024} KB)")
