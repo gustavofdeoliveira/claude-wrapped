@@ -106,12 +106,11 @@ body {
 .sum ol { list-style: none; font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--accent); }
 .sum ol li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sum .val { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.05; color: var(--accent); letter-spacing: -.03em; }
-.sum .foot2 { margin-top: auto; padding: 0 28px 92px; display: flex; justify-content: space-between; align-items: center;
-  gap: 12px; font-family: var(--display); font-weight: 700; font-size: 9px; color: var(--accent); letter-spacing: .02em; }
-.sum .foot2 > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.mark { flex: none; }
-.mark { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); display: grid; place-items: center;
-  color: var(--card); font-size: 16px; font-weight: 800; }
+.sum .foot2 { margin: auto 28px 0; padding: 14px 0 92px; border-top: 1px solid var(--accent-line); display: flex;
+  flex-direction: column; gap: 4px; font-family: var(--display); font-weight: 700;
+  font-size: 9px; color: var(--accent); letter-spacing: .02em; text-align: left; }
+.sum .foot2 > span:last-child { color: var(--ink-soft); white-space: nowrap; }
+.wordmark { flex: none; font-size: 13px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
 
 /* chrome (hidden in saved images) */
 .progress { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; gap: 4px; z-index: 6; }
@@ -354,7 +353,7 @@ window.WRAP = /*__WRAP__*/null;
         <div><p class="lbl">${esc(L.favorite_hour || "Favorite hour")}</p><p class="val">${String(S.favorite_hour).padStart(2, "0")}h</p></div>
         <div><p class="lbl">${esc(lastCell.lbl)}</p><p class="val">${esc(lastCell.val)}</p></div>
       </div>
-      <div class="foot2"><span class="mark">✦</span><span>${esc(footerUrl.toUpperCase())}</span></div>
+      <div class="foot2"><span class="wordmark">${esc((C.brand || "Claude Wrapped").toUpperCase())}${yr ? " ’" + esc(yr.slice(-2)) : ""}</span><span>${esc(footerUrl.toUpperCase())}</span></div>
     </div>`, "none", "summary");
 
   // ---------- mount ----------
