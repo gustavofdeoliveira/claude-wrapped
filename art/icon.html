@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d0d0f}svg{display:block}</style></head><body>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
+    <linearGradient id="swirl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8ff3d"/><stop offset=".35" stop-color="#3dffc5"/>
+      <stop offset=".65" stop-color="#7a5cff"/><stop offset="1" stop-color="#ff4fd8"/>
+    </linearGradient>
+    <linearGradient id="wfill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e4ff"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#0d0d0f"/>
+  <!-- holographic swirl -->
+  <g filter="url(#blur)" opacity=".95">
+    <path d="M-80 300 C 200 80, 520 520, 820 260 S 1160 120, 1120 420" stroke="url(#swirl)" stroke-width="170" fill="none"/>
+    <path d="M-60 820 C 260 640, 560 960, 1100 700" stroke="#7a5cff" stroke-width="140" fill="none" opacity=".75"/>
+    <circle cx="860" cy="860" r="150" fill="#ff4fd8" opacity=".55"/>
+  </g>
+  <g filter="url(#soft)" opacity=".55">
+    <path d="M60 330 C 300 180, 520 470, 800 300 S 1040 220, 1000 380" stroke="url(#swirl)" stroke-width="36" fill="none"/>
+  </g>
+  <rect width="1024" height="1024" fill="url(#vignette)"/>
+  <!-- geometric W -->
+  <path d="M212 318 H322 L398 610 L470 318 H554 L626 610 L702 318 H812 L688 742 H582 L512 470 L442 742 H336 Z" fill="url(#wfill)"/>
+  <!-- story progress bars -->
+  <g fill="#ffffff">
+    <rect x="212" y="214" width="180" height="16" rx="8"/>
+    <rect x="422" y="214" width="180" height="16" rx="8" opacity=".55"/>
+    <rect x="632" y="214" width="180" height="16" rx="8" opacity=".25"/>
+  </g>
+  <rect width="1024" height="1024" filter="url(#grain)" opacity=".16"/>
+</svg></body></html>
