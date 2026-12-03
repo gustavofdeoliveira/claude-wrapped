@@ -1,15 +1,15 @@
 {
-  "name": "wrapped-for-claude",
+  "name": "wrapped-ai",
   "owner": {
     "name": "Gustavo Ferreira",
     "url": "https://github.com/gustavofdeoliveira"
   },
   "plugins": [
     {
-      "name": "wrapped-for-claude",
+      "name": "wrapped-ai",
       "source": "./",
       "description": "Your year with Claude, Spotify Wrapped style.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "productivity"
     }
   ],

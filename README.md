@@ -1,4 +1,4 @@
-# Claude Wrapped
+# Wrapped AI
 
 Your year with Claude, Spotify Wrapped style. 🎁
 
@@ -20,7 +20,7 @@ any other server.
 ## Use it on claude.ai (web, desktop, Windows, phone)
 
 1. **Get the skill:** download `wrapped-skill.zip` from the
-   [latest release](https://github.com/gustavofdeoliveira/claude-wrapped/releases/latest).
+   [latest release](https://github.com/gustavofdeoliveira/wrapped-ai/releases/latest).
 2. **Add it to Claude:** in claude.ai, open **Settings → Capabilities**, make sure code
    execution is on, and upload the ZIP under **Skills**.
 3. **Export your history:** **Settings → Privacy → Export data** (in a browser or the
@@ -35,8 +35,8 @@ recap from your past chats while you wait (themes and highlights, without exact 
 ## Use it in Claude Code
 
 ```
-/plugin marketplace add gustavofdeoliveira/claude-wrapped
-/plugin install wrapped-for-claude@wrapped-for-claude
+/plugin marketplace add gustavofdeoliveira/wrapped-ai
+/plugin install wrapped-ai@wrapped-ai
 ```
 
 Then:

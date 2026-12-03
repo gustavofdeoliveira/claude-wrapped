@@ -84,6 +84,12 @@ class PrivacyTest(unittest.TestCase):
         self.assertEqual(render.safe_lang("zh-Hant-TW"), "zh-Hant-TW")
         self.assertEqual(render.safe_lang("x"), "en")
 
+    def test_mcp_tool_label_not_empty(self):
+        # stats.py emits "mcp__tool"; the template must still show "tool", not an empty label
+        tpl = (ROOT / "skills/wrapped/assets/template.html").read_text()
+        self.assertIn('n.split("__").pop()', tpl)
+        self.assertNotIn('n.split("__").slice(2)', tpl)
+
     def test_html2canvas_has_sri(self):
         tpl = (ROOT / "skills/wrapped/assets/template.html").read_text()
         self.assertIn('s.integrity = "sha512-', tpl)
