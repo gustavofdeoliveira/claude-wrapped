@@ -1,6 +1,12 @@
 stats.json
 copy.json
 wrapped.html
+wrapped-dev.html
+out/
+conversations.json
+*.zip
+.env
+.env.*
 dist/
 __pycache__/
 *.pyc

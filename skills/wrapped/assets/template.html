@@ -191,11 +191,12 @@ window.WRAP = /*__WRAP__*/null;
   if (!W || !W.stats) { root.innerHTML = '<p class="empty">No data. Run render.py with stats.json and copy.json.</p>'; return; }
 
   const S = W.stats, C = W.copy || {}, T = C.slides || {}, L = C.labels || {};
-  const lang = C.lang || "en";
+  const lang = (() => { try { return Intl.getCanonicalLocales(C.lang || "en")[0] || "en"; } catch (e) { return "en"; } })();
   document.documentElement.lang = lang;
   if (C.page_title) document.title = C.page_title;
-  const nf = new Intl.NumberFormat(lang);
-  const compact = new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 1 });
+  const numFmt = opts => { try { return new Intl.NumberFormat(lang, opts); } catch (e) { return new Intl.NumberFormat("en", opts); } };
+  const nf = numFmt();
+  const compact = numFmt({ notation: "compact", maximumFractionDigits: 1 });
   const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString(lang, { day: "numeric", month: "long" }) : "";
   const monthName = i => new Date(2026, i, 15).toLocaleDateString(lang, { month: "long" });
   const dayName = i => new Date(2026, 0, 5 + i).toLocaleDateString(lang, { weekday: "long" }); // 2026-01-05 is a Monday
@@ -248,13 +249,13 @@ window.WRAP = /*__WRAP__*/null;
   const kicker = s => s ? `<p class="kicker pop">${esc(s)}</p>` : "";
   const h = s => s ? `<h2 class="h pop d1">${esc(s)}</h2>` : "";
   const body = s => s ? `<p class="body pop d3">${esc(s)}</p>` : "";
-  const big = (n, txt) => `<div class="big pop d2" ${n != null ? `data-count="${n}"` : ""}>${txt != null ? esc(txt) : "0"}</div>`;
+  const big = (n, txt) => `<div class="big pop d2" ${n != null ? `data-count="${Number(n) || 0}"` : ""}>${txt != null ? esc(txt) : "0"}</div>`;
   const ranks = items => `<ol class="rank pop d2">${items.map((it, i) =>
     `<li><span class="n">${i + 1}</span><span class="nm">${esc(it.name)}</span><span class="ct">${esc(it.label || "")}</span></li>`).join("")}</ol>`;
   const bars = (arr, hot, labels) => {
     const max = Math.max(...arr, 1);
     return `<div class="pop d2" style="width:100%"><div class="bars">${arr.map((v, i) =>
-      `<i class="${i === hot ? "hot" : ""}" style="height:${Math.max(2, v / max * 100)}%;transition-delay:${i * 18}ms"></i>`).join("")}</div>
+      `<i class="${i === hot ? "hot" : ""}" style="height:${Math.max(2, (Number(v) || 0) / max * 100)}%;transition-delay:${i * 18}ms"></i>`).join("")}</div>
       <div class="axis">${labels.map(x => `<span>${esc(x)}</span>`).join("")}</div></div>`;
   };
 
@@ -278,7 +279,7 @@ window.WRAP = /*__WRAP__*/null;
     <p class="sub pop d3">${nf.format(tot.conversations)} ${esc(L.conversations || "conversations")} · ${nf.format(tot.active_days)} ${esc(L.active_days || "active days")}</p>
     ${body(t("volume", "body"))}`, "top");
 
-  add("hours", `${kicker(t("hours", "kicker"))}${big(null, String(S.favorite_hour).padStart(2, "0") + "h")}${h(t("hours", "title"))}
+  add("hours", `${kicker(t("hours", "kicker"))}${big(null, String(Number(S.favorite_hour) || 0).padStart(2, "0") + "h")}${h(t("hours", "title"))}
     ${bars(S.hours, S.favorite_hour, ["0h", "6h", "12h", "18h", "23h"])}${body(t("hours", "body"))}`, "bottom");
 
   add("calendar", `${kicker(t("calendar", "kicker"))}
@@ -350,7 +351,7 @@ window.WRAP = /*__WRAP__*/null;
         ${colB ? `<div><p class="lbl">${esc(colB.lbl)}</p>${list(colB.items, !colB.plain)}</div>` : ""}
         <div><p class="lbl">${esc(L.prompts || "Prompts")}</p><p class="val">${nf.format(tot.user_messages)}</p></div>
         <div><p class="lbl">${esc(L.persona || "Persona")}</p><p class="val" style="font-size:18px">${esc(persona.name || "")}</p></div>
-        <div><p class="lbl">${esc(L.favorite_hour || "Favorite hour")}</p><p class="val">${String(S.favorite_hour).padStart(2, "0")}h</p></div>
+        <div><p class="lbl">${esc(L.favorite_hour || "Favorite hour")}</p><p class="val">${String(Number(S.favorite_hour) || 0).padStart(2, "0")}h</p></div>
         <div><p class="lbl">${esc(lastCell.lbl)}</p><p class="val">${esc(lastCell.val)}</p></div>
       </div>
       <div class="foot2"><span class="wordmark">${esc((C.brand || "Claude Wrapped").toUpperCase())}${yr ? " ’" + esc(yr.slice(-2)) : ""}</span><span>${esc(footerUrl.toUpperCase())}</span></div>
@@ -468,6 +469,8 @@ window.WRAP = /*__WRAP__*/null;
     return new Promise((res, rej) => {
       const s = document.createElement("script");
       s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+      s.integrity = "sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==";
+      s.crossOrigin = "anonymous"; s.referrerPolicy = "no-referrer";
       s.onload = () => res(window.html2canvas); s.onerror = () => rej(new Error("html2canvas failed to load"));
       document.head.appendChild(s);
     });
