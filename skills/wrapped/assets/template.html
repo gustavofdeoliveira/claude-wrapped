@@ -263,10 +263,14 @@ window.WRAP = /*__WRAP__*/null;
   // art: "top" | "bottom" | "full" | "none"
   const add = (key, html, art = "bottom", cls = "") => slides.push({ key, html, art, cls });
   const tot = S.totals, code = S.code;
-  const langs = (code && code.edited_languages && code.edited_languages.length ? code.edited_languages : S.code_languages) || [];
+  const isDev = S.audience === "dev";
+  const langs = isDev ? ((code && code.edited_languages && code.edited_languages.length ? code.edited_languages : S.code_languages) || []) : [];
   const tools = (code && code.tools) || [];
+  // topics: ["Travel", ...] or [{name, share}] written by Claude
+  const topics = (W.topics || []).map(x => typeof x === "string" ? { name: x } : x).filter(x => x && x.name);
   const persona = C.persona || {};
   const yr = S.year ? String(S.year) : "";
+  const pct = v => (v == null ? "" : Math.round(v * 100) + "%");
 
   add("intro", `<div class="poster pop d1">${esc(t("intro", "title", "Your Claude Wrapped"))}<small>${esc(t("intro", "kicker", yr))}</small></div>
     ${body(t("intro", "body"))}`, "full");
@@ -287,24 +291,34 @@ window.WRAP = /*__WRAP__*/null;
   if (S.streak && S.streak.days > 1) add("streak", `${kicker(t("streak", "kicker"))}${big(S.streak.days)}${h(t("streak", "title", "days in a row"))}
     <p class="sub pop d3">${esc(fmtDate(S.streak.start))} → ${esc(fmtDate(S.streak.end))}</p>${body(t("streak", "body"))}`, "bottom");
 
+  if (topics.length) add("topics", `${kicker(t("topics", "kicker"))}${h(t("topics", "title", "What you talked about"))}
+    ${ranks(topics.slice(0, 5).map(x => ({ name: x.name, label: pct(x.share) })))}${body(t("topics", "body"))}`, "top");
+
+  if (tot.words_written > 0) add("words", `${kicker(t("words", "kicker"))}${big(Math.round(tot.pages_written || 0))}
+    ${h(t("words", "title", "pages written"))}
+    <p class="sub pop d3">${nf.format(tot.words_written)} ${esc(L.words || "words")}${tot.questions ? ` · ${nf.format(tot.questions)} ${esc(L.questions || "questions")}` : ""}${tot.attachments ? ` · ${nf.format(tot.attachments)} ${esc(L.files || "files shared")}` : ""}</p>
+    ${body(t("words", "body"))}`, "bottom");
+
+  if ((tot.thanks || 0) + (tot.please || 0) > 0) add("manners", `${kicker(t("manners", "kicker"))}${big(tot.thanks || 0)}
+    ${h(t("manners", "title", "thank-yous"))}
+    <p class="sub pop d3">${nf.format(tot.please || 0)} × “${esc(L.please_word || "please")}”</p>${body(t("manners", "body"))}`, "top");
+
   add("longest", `${kicker(t("longest", "kicker"))}${big(S.longest_conversation.user_messages)}${h(t("longest", "title", "prompts in one conversation"))}
     ${W.longest_title ? `<p class="sub pop d3">“${esc(W.longest_title)}”</p>` : ""}
-    <p class="sub pop d3">${esc(fmtDate(S.longest_conversation.date))}</p>${body(t("longest", "body"))}`, "top");
+    <p class="sub pop d3">${esc(fmtDate(S.longest_conversation.date))}</p>${body(t("longest", "body"))}`, "bottom");
 
+  // coding slides: only for people who actually code with Claude
   if (langs.length) add("languages", `${kicker(t("languages", "kicker"))}${h(t("languages", "title", "Your top languages"))}
     ${ranks(langs.slice(0, 5).map(x => ({ name: x.name, label: nf.format(x.count) })))}${body(t("languages", "body"))}`, "top");
 
-  if (tools.length) add("tools", `${kicker(t("tools", "kicker"))}${h(t("tools", "title", "Your top tools"))}
+  if (isDev && tools.length) add("tools", `${kicker(t("tools", "kicker"))}${h(t("tools", "title", "Your top tools"))}
     ${ranks(tools.slice(0, 5).map(x => ({ name: prettyTool(x.name), label: nf.format(x.count) })))}
     <p class="sub pop d3">${nf.format(code.tool_calls)} ${esc(L.tool_calls || "tool calls")}</p>${body(t("tools", "body"))}`, "bottom");
 
-  if (code && code.tokens && code.tokens.total) add("tokens", `${kicker(t("tokens", "kicker"))}${big(null, compact.format(code.tokens.total))}
+  if (isDev && code && code.tokens && code.tokens.total) add("tokens", `${kicker(t("tokens", "kicker"))}${big(null, compact.format(code.tokens.total))}
     ${h(t("tokens", "title", "tokens"))}
     <p class="sub pop d3">${esc(compact.format(code.tokens.output))} ${esc(L.output_tokens || "written by Claude")} · ${nf.format(code.sessions)} ${esc(L.sessions || "sessions")} · ${nf.format(code.project_count)} ${esc(L.projects || "projects")}</p>
     ${body(t("tokens", "body"))}`, "top");
-
-  if (W.topics && W.topics.length) add("topics", `${kicker(t("topics", "kicker"))}${h(t("topics", "title", "What you talked about"))}
-    ${ranks(W.topics.slice(0, 5).map(x => ({ name: x })))}${body(t("topics", "body"))}`, "bottom");
 
   add("persona", `${kicker(t("persona", "kicker", L.persona || "Your persona"))}
     <div class="pcard pop d1"><canvas data-holo="card"></canvas><div class="shade"></div>
@@ -313,20 +327,32 @@ window.WRAP = /*__WRAP__*/null;
       <div class="pmeta">${esc(yr)} · Claude Wrapped</div></div>
     ${body(persona.description)}`, "none");
 
-  const list = arr => `<ol>${arr.slice(0, 5).map((x, i) => `<li>${i + 1} ${esc(x)}</li>`).join("")}</ol>`;
-  const colA = langs.length ? { lbl: L.top_languages || "Top languages", items: langs.map(x => x.name) } : null;
-  const colB = tools.length ? { lbl: L.top_tools || "Top tools", items: tools.map(x => prettyTool(x.name)) }
-    : (W.topics && W.topics.length ? { lbl: L.top_topics || "Top topics", items: W.topics } : null);
+  const list = (arr, numbered = true) => `<ol>${arr.slice(0, 5).map((x, i) => `<li>${numbered ? i + 1 + " " : ""}${esc(x)}</li>`).join("")}</ol>`;
+  // summary columns: topics first (everyone), then coding lists for devs, else a "by the numbers" list
+  const colA = topics.length ? { lbl: L.top_topics || "Top topics", items: topics.map(x => x.name) }
+    : langs.length ? { lbl: L.top_languages || "Top languages", items: langs.map(x => x.name) } : null;
+  const numbers = [
+    tot.questions && `${nf.format(tot.questions)} ${L.questions || "questions"}`,
+    tot.pages_written >= 1 && `${nf.format(Math.round(tot.pages_written))} ${L.pages || "pages"}`,
+    tot.thanks && `${nf.format(tot.thanks)} ${L.thanks || "thank-yous"}`,
+    tot.attachments && `${nf.format(tot.attachments)} ${L.files || "files shared"}`,
+    `${nf.format(tot.active_days)} ${L.active_days || "active days"}`,
+  ].filter(Boolean);
+  const colB = isDev && tools.length ? { lbl: L.top_tools || "Top tools", items: tools.map(x => prettyTool(x.name)) }
+    : isDev && topics.length && langs.length ? { lbl: L.top_languages || "Top languages", items: langs.map(x => x.name) }
+    : { lbl: L.by_numbers || "By the numbers", items: numbers, plain: true };
+  const lastCell = isDev && code && code.tokens
+    ? { lbl: L.tokens || "Tokens", val: compact.format(code.tokens.total) }
+    : { lbl: L.streak || "Day streak", val: nf.format(S.streak ? S.streak.days : 0) };
   add("summary", `<div class="sum">
       <div class="art"><canvas class="holo full" data-holo="sum"></canvas><div class="tile">${esc(persona.emoji || "✦")}</div></div>
       <div class="cols">
         ${colA ? `<div><p class="lbl">${esc(colA.lbl)}</p>${list(colA.items)}</div>` : ""}
-        ${colB ? `<div><p class="lbl">${esc(colB.lbl)}</p>${list(colB.items)}</div>` : ""}
+        ${colB ? `<div><p class="lbl">${esc(colB.lbl)}</p>${list(colB.items, !colB.plain)}</div>` : ""}
         <div><p class="lbl">${esc(L.prompts || "Prompts")}</p><p class="val">${nf.format(tot.user_messages)}</p></div>
         <div><p class="lbl">${esc(L.persona || "Persona")}</p><p class="val" style="font-size:18px">${esc(persona.name || "")}</p></div>
         <div><p class="lbl">${esc(L.favorite_hour || "Favorite hour")}</p><p class="val">${String(S.favorite_hour).padStart(2, "0")}h</p></div>
-        <div><p class="lbl">${esc(code && code.tokens ? (L.tokens || "Tokens") : (L.streak || "Day streak"))}</p>
-          <p class="val">${code && code.tokens ? esc(compact.format(code.tokens.total)) : nf.format(S.streak ? S.streak.days : 0)}</p></div>
+        <div><p class="lbl">${esc(lastCell.lbl)}</p><p class="val">${esc(lastCell.val)}</p></div>
       </div>
       <div class="foot2"><span class="mark">✦</span><span>${esc(footerUrl.toUpperCase())}</span></div>
     </div>`, "none", "summary");

@@ -67,6 +67,9 @@ def load(path: str | Path) -> list[Conversation]:
             role = "user" if sender == "human" else "assistant"
             text = _message_text(m)
             conv.messages.append(Message(ts=ts, role=role, text=text))
+            if role == "user":
+                n_files = len(m.get("attachments") or []) + len(m.get("files") or [])
+                conv.extra["attachments"] = conv.extra.get("attachments", 0) + n_files
             if role == "assistant":
                 for lang in FENCE_RE.findall(text):
                     conv.code_langs[lang.lower()] = conv.code_langs.get(lang.lower(), 0) + 1

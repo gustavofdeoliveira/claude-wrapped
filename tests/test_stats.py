@@ -17,7 +17,8 @@ def export_zip(tmp: Path) -> Path:
             "uuid": f"c{i}", "name": f"Refatorar API em python {i}", "created_at": f"{day}T02:15:00Z",
             "chat_messages": [
                 {"sender": "human", "created_at": f"{day}T02:15:00Z", "text": "", "content": [
-                    {"type": "text", "text": "você pode me ajudar com esse código? eu quero entender isso"}]},
+                    {"type": "text", "text": "você pode me ajudar com esse código? eu quero entender isso, por favor. Obrigado!"}],
+                 "attachments": [{"file_name": "notas.pdf"}]},
                 {"sender": "assistant", "created_at": f"{day}T02:15:09Z", "text": "Claro!\n```python\nprint(1)\n```"},
             ] * (i + 1),
         })
@@ -67,6 +68,11 @@ class StatsTest(unittest.TestCase):
             self.assertEqual(s["code_languages"][0]["name"], "python")
             self.assertEqual(s["longest_conversation"]["user_messages"], 4)
             self.assertNotIn("code", s)
+            t = s["totals"]
+            self.assertEqual((t["questions"], t["thanks"], t["please"], t["attachments"]), (10, 10, 10, 10))
+            self.assertEqual(s["audience"], "general")              # few code blocks → not a dev wrap
+            self.assertEqual(s["titles_private"][0]["prompts"], 4)
+            self.assertEqual(s["first_conversation"]["date"], "2026-02-28")
 
     def test_code(self):
         with tempfile.TemporaryDirectory() as t:
@@ -84,6 +90,7 @@ class StatsTest(unittest.TestCase):
             self.assertEqual(c["edited_languages"][0]["name"], "typescript")
             self.assertEqual(c["projects_private"][0]["name"], "app")
             self.assertEqual(s["longest_conversation"]["title_private"], "Fix test")
+            self.assertEqual(s["audience"], "dev")
 
     def test_empty_year(self):
         with tempfile.TemporaryDirectory() as t:

@@ -46,9 +46,11 @@ def main(argv=None) -> int:
     wrap = {"stats": strip_private(stats), "copy": copy}
     if args.show_longest_title:
         wrap["longest_title"] = stats.get("longest_conversation", {}).get("title_private")
-    topics = args.topics or ",".join(copy.get("topics") or [])
-    if topics:
-        wrap["topics"] = [t.strip() for t in topics.split(",") if t.strip()][:5]
+    if args.topics:
+        wrap["topics"] = [t.strip() for t in args.topics.split(",") if t.strip()][:5]
+    elif copy.get("topics"):
+        # strings, or {"name": ..., "share": 0.31} objects
+        wrap["topics"] = [t for t in copy["topics"] if isinstance(t, (str, dict))][:5]
 
     payload = json.dumps(wrap, ensure_ascii=False)
     # keep the JSON from closing the <script> tag or starting an HTML comment

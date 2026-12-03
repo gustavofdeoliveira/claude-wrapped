@@ -1,0 +1,105 @@
+{
+  "lang": "pt-BR",
+  "page_title": "Meu Claude Wrapped 2026",
+  "brand": "Claude Wrapped",
+  "slides": {
+    "intro": {
+      "kicker": "2026",
+      "title": "Seu ano com o Claude",
+      "body": "Foram 212 conversas. Bora ver o que rolou."
+    },
+    "volume": {
+      "kicker": "Você mandou",
+      "title": "prompts este ano",
+      "body": "Dava para escrever um livro só com as suas perguntas."
+    },
+    "hours": {
+      "kicker": "Seu horário nobre",
+      "title": "é quando a mágica acontece",
+      "body": "Enquanto o mundo toma café da tarde, você está fazendo deploy."
+    },
+    "calendar": {
+      "kicker": "Seu mês mais intenso",
+      "body": "Agosto foi o mês do foco total."
+    },
+    "streak": {
+      "kicker": "Maior sequência",
+      "title": "dias seguidos",
+      "body": "Nem a chuva te parou."
+    },
+    "longest": {
+      "kicker": "Sua maratona",
+      "title": "prompts em uma só conversa",
+      "body": "Persistência é o seu sobrenome."
+    },
+    "languages": {
+      "kicker": "No repeat",
+      "title": "Suas linguagens do ano"
+    },
+    "tools": {
+      "kicker": "Ferramentas favoritas",
+      "title": "Seu top 5"
+    },
+    "tokens": {
+      "kicker": "Em números",
+      "title": "tokens processados"
+    },
+    "summary": {
+      "kicker": "2026",
+      "title": "Seu ano em um card",
+      "body": "Tira um print e compartilha."
+    },
+    "words": {
+      "kicker": "Você escreveu",
+      "title": "páginas de prompts",
+      "body": "Uma documentação inteira, só que de perguntas."
+    },
+    "manners": {
+      "kicker": "Educação em dia",
+      "title": "obrigados",
+      "body": "Quando as máquinas dominarem o mundo, você vai estar na lista boa."
+    }
+  },
+  "persona": {
+    "emoji": "🛠️",
+    "name": "Arquiteto da Tarde",
+    "description": "Você chega depois do almoço, abre o terminal e só sai com o PR pronto."
+  },
+  "labels": {
+    "conversations": "conversas",
+    "active_days": "dias ativos",
+    "peak_weekday": "Dia favorito",
+    "tool_calls": "chamadas de ferramenta",
+    "output_tokens": "escritos pelo Claude",
+    "cache_tokens": "lidos do cache",
+    "sessions": "sessões",
+    "projects": "projetos",
+    "persona": "Sua persona",
+    "prompts": "Prompts",
+    "favorite_hour": "Horário favorito",
+    "streak": "Dias seguidos",
+    "top_language": "linguagem top",
+    "tokens": "tokens",
+    "unofficial": "Projeto de fã, não oficial · sem vínculo com a Anthropic",
+    "history_note": "O Claude Code guarda só os últimos 30 dias por padrão.",
+    "next": "Próximo",
+    "save_image": "Salvar imagem",
+    "save": "Baixar",
+    "share": "Compartilhar",
+    "close": "Fechar",
+    "saving": "Gerando…",
+    "saved": "Imagem salva!",
+    "save_hint": "No celular, toque e segure a imagem para salvar.",
+    "save_error": "Não deu para gerar a imagem aqui. Tira um print!",
+    "top_languages": "Top linguagens",
+    "top_tools": "Top ferramentas",
+    "top_topics": "Top assuntos",
+    "by_numbers": "Em números",
+    "words": "palavras",
+    "questions": "perguntas",
+    "files": "arquivos enviados",
+    "pages": "páginas",
+    "thanks": "obrigados",
+    "please_word": "por favor"
+  }
+}

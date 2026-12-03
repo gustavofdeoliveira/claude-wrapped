@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-02T12:00:00+00:00",
+  "year": 2026,
+  "timezone": "America/Sao_Paulo",
+  "sources": {
+    "export": 164
+  },
+  "period": {
+    "first": "2026-01-08",
+    "last": "2026-11-29"
+  },
+  "totals": {
+    "conversations": 164,
+    "user_messages": 273,
+    "assistant_messages": 273,
+    "messages": 546,
+    "active_days": 121,
+    "words_written": 31840,
+    "pages_written": 106.1,
+    "questions": 201,
+    "thanks": 87,
+    "please": 54,
+    "attachments": 23,
+    "code_blocks": 4
+  },
+  "audience": "general",
+  "weekend_share": 0.31,
+  "hours": [
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    4,
+    9,
+    14,
+    16,
+    12,
+    10,
+    13,
+    15,
+    14,
+    12,
+    15,
+    19,
+    24,
+    30,
+    33,
+    21,
+    8
+  ],
+  "weekdays": [
+    40,
+    38,
+    36,
+    41,
+    30,
+    52,
+    34
+  ],
+  "months": [
+    14,
+    18,
+    22,
+    25,
+    30,
+    27,
+    41,
+    33,
+    24,
+    20,
+    17,
+    0
+  ],
+  "favorite_hour": 21,
+  "persona_hint": "evening",
+  "peak_month": {
+    "month": "jul",
+    "index": 6,
+    "user_messages": 41
+  },
+  "peak_weekday": {
+    "day": "sat",
+    "index": 5,
+    "user_messages": 52
+  },
+  "busiest_day": {
+    "date": "2026-07-12",
+    "user_messages": 19
+  },
+  "streak": {
+    "days": 11,
+    "start": "2026-07-04",
+    "end": "2026-07-14"
+  },
+  "longest_conversation": {
+    "user_messages": 38,
+    "messages": 76,
+    "date": "2026-07-12",
+    "title_private": "Sample: roteiro de viagem"
+  },
+  "first_conversation": {
+    "date": "2026-01-08",
+    "title_private": "Sample"
+  },
+  "titles_private": [],
+  "language": {
+    "top": "pt",
+    "share": {
+      "pt": 0.86,
+      "en": 0.14
+    },
+    "spoken": [
+      "pt",
+      "en"
+    ]
+  },
+  "code_languages": [],
+  "title_keywords_private": [],
+  "notes": []
+}

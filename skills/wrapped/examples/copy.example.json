@@ -6,43 +6,46 @@
     "intro": {
       "kicker": "2026",
       "title": "Seu ano com o Claude",
-      "body": "Foram 212 conversas. Bora ver o que rolou."
+      "body": "164 conversas depois, chegou a hora da retrospectiva."
     },
     "volume": {
       "kicker": "Você mandou",
-      "title": "prompts este ano",
-      "body": "Dava para escrever um livro só com as suas perguntas."
+      "title": "mensagens este ano",
+      "body": "Seu Claude te conhece melhor que o seu grupo da família."
     },
     "hours": {
       "kicker": "Seu horário nobre",
-      "title": "é quando a mágica acontece",
-      "body": "Enquanto o mundo toma café da tarde, você está fazendo deploy."
+      "title": "é quando as ideias aparecem",
+      "body": "Depois do jantar, antes da série: o seu momento de pensar alto."
     },
     "calendar": {
       "kicker": "Seu mês mais intenso",
-      "body": "Agosto foi o mês do foco total."
+      "body": "Julho: férias, planos e muitas perguntas."
     },
     "streak": {
       "kicker": "Maior sequência",
       "title": "dias seguidos",
-      "body": "Nem a chuva te parou."
+      "body": "Onze dias sem largar a conversa. Isso é compromisso."
+    },
+    "topics": {
+      "kicker": "No repeat",
+      "title": "Os assuntos do seu ano",
+      "body": "Viagem liderou com folga. Já pode virar guia turístico."
+    },
+    "words": {
+      "kicker": "Você escreveu",
+      "title": "páginas",
+      "body": "Dava um livro. Talvez um best-seller."
+    },
+    "manners": {
+      "kicker": "Educação em dia",
+      "title": "obrigados",
+      "body": "Se educação desse pontos, você estaria no topo do ranking."
     },
     "longest": {
       "kicker": "Sua maratona",
-      "title": "prompts em uma só conversa",
-      "body": "Persistência é o seu sobrenome."
-    },
-    "languages": {
-      "kicker": "No repeat",
-      "title": "Suas linguagens do ano"
-    },
-    "tools": {
-      "kicker": "Ferramentas favoritas",
-      "title": "Seu top 5"
-    },
-    "tokens": {
-      "kicker": "Em números",
-      "title": "tokens processados"
+      "title": "mensagens em uma só conversa",
+      "body": "Teve conversa que rendeu mais que reunião de condomínio."
     },
     "summary": {
       "kicker": "2026",
@@ -51,27 +54,41 @@
     }
   },
   "persona": {
-    "emoji": "🛠️",
-    "name": "Arquiteto da Tarde",
-    "description": "Você chega depois do almoço, abre o terminal e só sai com o PR pronto."
+    "emoji": "🧭",
+    "name": "Explorador Noturno",
+    "description": "Quando a casa fica quieta, você abre o Claude para planejar a próxima aventura."
   },
+  "topics": [
+    {
+      "name": "Viagens",
+      "share": 0.27
+    },
+    {
+      "name": "Receitas",
+      "share": 0.18
+    },
+    {
+      "name": "Estudos",
+      "share": 0.16
+    },
+    {
+      "name": "Trabalho",
+      "share": 0.14
+    },
+    {
+      "name": "Saúde e treino",
+      "share": 0.09
+    }
+  ],
   "labels": {
     "conversations": "conversas",
     "active_days": "dias ativos",
     "peak_weekday": "Dia favorito",
-    "tool_calls": "chamadas de ferramenta",
-    "output_tokens": "escritos pelo Claude",
-    "cache_tokens": "lidos do cache",
-    "sessions": "sessões",
-    "projects": "projetos",
     "persona": "Sua persona",
-    "prompts": "prompts",
-    "favorite_hour": "horário favorito",
-    "streak": "dias seguidos",
-    "top_language": "linguagem top",
-    "tokens": "tokens",
+    "prompts": "Mensagens",
+    "favorite_hour": "Horário favorito",
+    "streak": "Dias seguidos",
     "unofficial": "Projeto de fã, não oficial · sem vínculo com a Anthropic",
-    "history_note": "O Claude Code guarda só os últimos 30 dias por padrão.",
     "next": "Próximo",
     "save_image": "Salvar imagem",
     "save": "Baixar",
@@ -81,8 +98,15 @@
     "saved": "Imagem salva!",
     "save_hint": "No celular, toque e segure a imagem para salvar.",
     "save_error": "Não deu para gerar a imagem aqui. Tira um print!",
+    "top_topics": "Top assuntos",
     "top_languages": "Top linguagens",
     "top_tools": "Top ferramentas",
-    "top_topics": "Top assuntos"
+    "by_numbers": "Em números",
+    "words": "palavras",
+    "questions": "perguntas",
+    "files": "arquivos enviados",
+    "pages": "páginas",
+    "thanks": "obrigados",
+    "please_word": "por favor"
   }
 }

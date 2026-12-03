@@ -16,7 +16,13 @@
     "assistant_messages": 5231,
     "messages": 5706,
     "active_days": 148,
-    "words_written": 38211
+    "words_written": 38211,
+    "pages_written": 127.4,
+    "questions": 96,
+    "thanks": 31,
+    "please": 58,
+    "attachments": 0,
+    "code_blocks": 640
   },
   "hours": [
     3,
@@ -99,7 +105,11 @@
     "share": {
       "pt": 0.71,
       "en": 0.27
-    }
+    },
+    "spoken": [
+      "pt",
+      "en"
+    ]
   },
   "code_languages": [
     {
@@ -183,5 +193,12 @@
       }
     ],
     "files_edited": 2044
-  }
+  },
+  "audience": "dev",
+  "weekend_share": 0.12,
+  "first_conversation": {
+    "date": "2026-01-04",
+    "title_private": "Sample"
+  },
+  "titles_private": []
 }

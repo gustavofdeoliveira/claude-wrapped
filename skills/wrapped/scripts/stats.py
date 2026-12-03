@@ -46,6 +46,9 @@ TITLE_STOP = set().union(*(set(w.split()) for w in STOPWORDS.values())) | {
     "help", "ajuda", "como", "how", "new", "chat", "conversation", "conversa", "untitled", "sem", "título",
     "using", "usando", "with", "com", "claude", "create", "criar", "make", "fazer",
 }
+THANKS_RE = re.compile(r"\b(obrigad[oa]s?|brigad[oa]|valeu|vlw|thanks|thank you|thx|gracias|merci|danke|grazie)\b", re.I)
+PLEASE_RE = re.compile(r"\b(por favor|pfv|pls|plz|please|s'il (?:te|vous) pla[iî]t|bitte|per favore)\b", re.I)
+WORDS_PER_PAGE = 300
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
@@ -119,6 +122,7 @@ def compute(convs: list[Conversation], tz: tzinfo, year: int | None) -> dict:
     code_langs: Counter = Counter()
     title_words: Counter = Counter()
     user_msgs = asst_msgs = words = 0
+    questions = thanks = please = code_blocks = attachments = 0
     all_ts = []
 
     for c in convs:
@@ -134,8 +138,14 @@ def compute(convs: list[Conversation], tz: tzinfo, year: int | None) -> dict:
                 prose = strip_code(m.text)
                 words += len(prose.split())
                 lang_counts.update(guess_language_counts(prose[:4000]))
+                if "?" in prose:
+                    questions += 1
+                thanks += len(THANKS_RE.findall(prose))
+                please += len(PLEASE_RE.findall(prose))
             else:
                 asst_msgs += 1
+                code_blocks += m.text.count("```") // 2
+        attachments += int(c.extra.get("attachments", 0) or 0)
         for lang, n in c.code_langs.items():
             nl = norm_lang(lang)
             if nl:
@@ -156,6 +166,13 @@ def compute(convs: list[Conversation], tz: tzinfo, year: int | None) -> dict:
     longest = max(convs, key=lambda c: sum(1 for m in c.messages if m.role == "user"))
     total_lang = sum(lang_counts.values()) or 1
     by_source = Counter(c.source for c in convs)
+    # "dev" decides whether coding slides (languages, tools, tokens) appear at all
+    dev = bool(by_source.get("code")) or (asst_msgs > 0 and code_blocks / asst_msgs >= 0.25 and code_blocks >= 30)
+    weekend = weekdays[5] + weekdays[6]
+    ranked = sorted(convs, key=lambda c: -sum(1 for m in c.messages if m.role == "user"))
+    titles = [{"title": c.title, "prompts": sum(1 for m in c.messages if m.role == "user")}
+              for c in ranked if c.title][:400]
+    first = min(convs, key=lambda c: c.messages[0].ts)
 
     out: dict = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -170,7 +187,17 @@ def compute(convs: list[Conversation], tz: tzinfo, year: int | None) -> dict:
             "messages": user_msgs + asst_msgs,
             "active_days": len(per_day),
             "words_written": words,
+            "pages_written": round(words / WORDS_PER_PAGE, 1),
+            "questions": questions,
+            "thanks": thanks,
+            "please": please,
+            "attachments": attachments,
+            "code_blocks": code_blocks,
         },
+        "audience": "dev" if dev else "general",
+        "weekend_share": round(weekend / (user_msgs or 1), 3),
+        "first_conversation": {"date": local(first.messages[0].ts).date().isoformat(), "title_private": first.title},
+        "titles_private": titles,
         "hours": hours,
         "weekdays": weekdays,
         "months": months,
@@ -189,6 +216,7 @@ def compute(convs: list[Conversation], tz: tzinfo, year: int | None) -> dict:
         "language": {
             "top": lang_counts.most_common(1)[0][0] if lang_counts else None,
             "share": {k: round(v / total_lang, 3) for k, v in lang_counts.most_common(4)},
+            "spoken": [k for k, v in lang_counts.most_common() if v / total_lang >= 0.08],
         },
         "code_languages": top(code_langs, 8),
         "title_keywords_private": top(title_words, 15, key="word"),
