@@ -1,6 +1,6 @@
 {
   "name": "wrapped-for-claude",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Your year with Claude, Spotify Wrapped style, for everyone: topics, favorite hours, streaks and a persona from your claude.ai export or Claude Code history, as an animated artifact with Save image.",
   "author": { "name": "Gustavo Ferreira", "url": "https://github.com/gustavofdeoliveira" },
   "homepage": "https://github.com/gustavofdeoliveira/claude-wrapped",
